@@ -1,3 +1,7 @@
+variable "email_endpoint" {
+  description = "email to alert"
+}
+
 provider "aws" {
 	region  = "us-east-1"
 	profile = "asmigar"
@@ -15,6 +19,11 @@ resource "aws_sns_topic" "billing_alert" {
   }
 }
 
+resource "aws_sns_topic_subscription" "email_alerts" {
+  topic_arn = aws_sns_topic.billing_alert.arn
+  protocol  = "email"
+  endpoint  = var.email_endpoint
+}
 
 resource "aws_cloudwatch_metric_alarm" "estimated_charges" {
   alarm_name          = "estimated-charges"
