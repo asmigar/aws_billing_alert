@@ -28,10 +28,10 @@ resource "aws_sns_topic_subscription" "email_alerts" {
 resource "aws_cloudwatch_metric_alarm" "estimated_charges" {
   alarm_name          = "estimated-charges"
   comparison_operator = "GreaterThanThreshold"
-  evaluation_periods  = "1"
+  evaluation_periods  = 1
   metric_name         = "EstimatedCharges"
   namespace           = "AWS/Billing"
-  period              = "86400"
+  period              = 21600
   statistic           = "Maximum"
   threshold           = 0
   alarm_description   = "Alarm when AWS service-specific charges exceed 0USD"
